@@ -22,6 +22,8 @@ const Roles = {
 const buttons = document.querySelectorAll('.heroButtons button'); // remove herocircle
 const heroGradient = document.querySelector('.heroGradient');
 const herocircle = document.querySelector('.herocircle');
+const aboutme = document.querySelector('.aboutme');
+const h1 = document.querySelector('h1, .heroGradient h1');
 
 buttons.forEach(btn => {
   btn.addEventListener('mouseenter', () => {
@@ -32,10 +34,14 @@ buttons.forEach(btn => {
     document.documentElement.style.setProperty('--ThrdColor', role.ThrdColor);
     heroGradient.classList.add('hovered');
     herocircle.classList.add('hovered');
+    aboutme.classList.add('hovered');
+    h1.style.color = role.PrimColor;
       });
 
   btn.addEventListener('mouseleave', () => {
     heroGradient.classList.remove('hovered');
     herocircle.classList.remove('hovered');
+    aboutme.classList.remove('hovered');
+    h1.style.color = '';
   });
 })

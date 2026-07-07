@@ -58,6 +58,7 @@ body {
   opacity: 1;
   }
 
+
   h1 {
     position: relative;
     font-family: 'Poppins', sans-serif;
@@ -66,9 +67,9 @@ body {
     line-height: 1.1;
     text-align: center;
     letter-spacing: -0.10em;
-    color: var(--PrimColor, #0F172A);
+    color: #0F172A;
+    transition: color 0.25s ease-in-out;
     margin-top: clamp(1vh, 10vh, 90px);
-    transition: color 0.25s ease-in-out; /* add this */
   }
 
   .heroIMGContainer {
@@ -134,11 +135,11 @@ body {
   .heroButtons button {
     font-family: 'Poppins', sans-serif;
     font-weight: 600;
-    font-size: clamp(18px, 2.5vw, 42px);
+    font-size: clamp(20px, 2.5vw, 42px);
     line-height: 1;
     margin: 4px 0 0;;
     letter-spacing: -0.05em;
-    padding: 20px 20px;
+    padding: clamp(10px, 2vw, 20px) clamp(10px, 2vw, 20px);
     border-radius: 20px;
     cursor: pointer;
     width: clamp(100px, 25vw, 1200px);
@@ -163,6 +164,31 @@ body {
   box-sizing: border-box;
 }
 
+.aboutme::before {
+  content: '';                    
+  inset: 0; 
+  position: absolute;
+  z-index: 0;
+  opacity: 0;
+  top:90vh;
+  transition: opacity 0.25s ease-in-out;
+
+  width: 100%;
+  min-height: 110vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3vh;
+  background: var(--PrimColor, #1E3A5F);
+  padding: 5%;
+  box-sizing: border-box;
+}
+
+.aboutme.hovered::before {
+  opacity: 1;
+  }
+
 
 .stats-grid, .awards-grid {
   display: grid;
@@ -170,6 +196,7 @@ body {
   gap: clamp(1vh,3vh,10vh);
   box-sizing: border-box;
   width: 100%;
+  z-index: 1;
 }
 
 .Stat {
