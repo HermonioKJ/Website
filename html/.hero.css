@@ -69,7 +69,7 @@ body {
     letter-spacing: -0.10em;
     color: #0F172A;
     transition: color 0.25s ease-in-out;
-    margin-top: clamp(1vh, 10vh, 90px);
+    margin-top: clamp(1vh, 5vh, 80px);
   }
 
   .heroIMGContainer {
@@ -78,12 +78,12 @@ body {
     align-items: flex-end;
     justify-content: center;
     bottom: 0;
-    width: clamp(240px, 90vw, 550px);
-    height: clamp(240px, 90vw, 550px);
+    width: clamp(240px, 90vw, 650px);
+    height: clamp(240px, 90vw, 600px);
     z-index: 3;
     background: url('../assets/hero.png');
     background-size: cover;
-    background-position: center top;
+    background-position: center;
   }
 
   .herocircle {
@@ -126,7 +126,7 @@ body {
   .heroButtons {
     position: absolute;
     display: flex;
-    gap: 5vw;
+    gap: 4vw;
     bottom:10vh;
     z-index: 4;
   }
@@ -135,14 +135,14 @@ body {
   .heroButtons button {
     font-family: 'Poppins', sans-serif;
     font-weight: 600;
-    font-size: clamp(20px, 2.5vw, 42px);
+    font-size: clamp(18px, 2.5vw, 42px);
     line-height: 1;
     margin: 4px 0 0;;
     letter-spacing: -0.05em;
     padding: clamp(10px, 2vw, 20px) clamp(10px, 2vw, 20px);
     border-radius: 20px;
     cursor: pointer;
-    width: clamp(100px, 25vw, 1200px);
+    width: clamp(175px, 20vw, 1000px);
   }
 
   .heroButtons button:hover {
@@ -150,8 +150,14 @@ body {
     color: var(--PrimColor, #1E3A5F);
   }
 
+  /* .heroButtons button:active {
+    background-color: var(--PrimColor, #1E3A5F);
+    color: var(--SecColor, #1E3A5F);
+  } */
+
 /* about me */
 .aboutme {
+  position:relative;
   width: 100%;
   min-height: 110vh;
   display: flex;
@@ -165,24 +171,13 @@ body {
 }
 
 .aboutme::before {
-  content: '';                    
-  inset: 0; 
-  position: absolute;
-  z-index: 0;
-  opacity: 0;
-  top:90vh;
-  transition: opacity 0.25s ease-in-out;
-
-  width: 100%;
-  min-height: 110vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3vh;
+  content: '';
+  position: absolute;  
+  inset: 0;            
   background: var(--PrimColor, #1E3A5F);
-  padding: 5%;
-  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.25s ease-in-out;
+  z-index: 0;
 }
 
 .aboutme.hovered::before {
@@ -192,7 +187,7 @@ body {
 
 .stats-grid, .awards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(25vw, 1fr));
   gap: clamp(1vh,3vh,10vh);
   box-sizing: border-box;
   width: 100%;
@@ -200,10 +195,10 @@ body {
 }
 
 .Stat {
-  background-color: white;
-  padding: 20px 12px;
+  background-color: var(--SecColor, #FFFFFF);
+  padding: 20px clamp(5px, 1.5vw, 20px);
   border-radius: 20px;
-  border: 5px solid #6C81D1;
+  border: 5px solid var(--ThrdColor, #6C81D1);
   text-align: center;
   justify-content: center;
 }
@@ -211,7 +206,7 @@ body {
 .Stat h1 {
   font-family: 'Poppins', sans-serif;
   font-weight: 700;
-  font-size: clamp(48px, 6vw, 240px);
+  font-size: clamp(54px, 6vw, 240px);
   color: #0F172A;
   line-height: 1.1;
   margin: 0;
