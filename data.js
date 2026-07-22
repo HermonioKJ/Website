@@ -1,0 +1,155 @@
+
+
+const Roles = {
+  developer: { 
+    PrimColor: "#0369A1", SecColor: "#E0F2FE", ThrdColor: "#B8D7FF",
+    stats: [
+      { number: "10+", label: "Projects Built" },
+      { number: "3+", label: "Databases Developed" },
+      { number: "500+", label: "Real-time IoT Users" },
+      { number: "1.5k+", label: "Land Records Managed" },
+      { number: "300+", label: "Procurement Docs Tracked" },
+      { number: "3", label: "Websites Deployed" },
+    ]
+  },
+  designer: { 
+    PrimColor: "#BD364E", SecColor: "#FDF2F8", ThrdColor: "#FFBEE1",
+    stats: [
+      { number: "100+", label: "Graphics Created" },
+      { number: "3", label: "Figma Sites Launched" },
+      { number: "5+", label: "Events Produced" },
+      { number: "500+", label: "Avg Live Viewers" },
+      { number: "100%", label: "On Site Delivery" },
+      { number: "3+", label: "National Events Conducted" },
+    ]
+  },
+  "data-analyst": { 
+    PrimColor: "#694BA4", SecColor: "#EEF2FF", ThrdColor: "#BCC7EA",
+    stats: [
+      { number: "30K+", label: "Records Centralized" },
+      { number: "94%", label: "Faster Processing on Reports" },
+      { number: "100+", label: "Reports Delivered" },
+      { number: "6", label: "Hackathons Competed" },
+      { number: "Top 6", label: "Nationwide Ranking" },
+      { number: "95%+", label: "ML Model Accuracy" },
+    ]
+  },
+    "Default": { 
+    PrimColor: "#694BA4", SecColor: "#EEF2FF", ThrdColor: "#BCC7EA",
+    stats: [
+      { number: "10+", label: "Projects Built" },
+      { number: "500+", label: "Real-time IoT Users" },
+      { number: "100+", label: "Graphics Created" },
+      { number: "100%", label: "On Site Delivery" },
+      { number: "6", label: "Hackathons Competed" },
+      { number: "30K+", label: "Records Centralized" },
+    ]
+  }
+};
+
+const works =[
+  {
+  tags: ["developer", "data-analyst"],
+  title:"Inclusive Partnership for Agrarian Reform Communities (IPARC) Data Management System ",
+  desc:"Centralized 30,000+ rows from 10+ data sheets into one unified platform — reduced data consolidation and validation time from 3 days to 3 hours (94% time reduction), eliminating manual cross-sheet errors",
+  features:["Synced sheets for uniform data entry"],
+  picture: "../assets/dar-pic1.jpg",
+  technologies: ["GoogleAppScript", "Google Sheets", "Javascript"],
+  link:""
+},
+  {
+  tags: ["developer", "data-analyst"],
+  title:"Automatic Question Generator Web App",
+  desc:"Managed and developed three developers (including myself). Generated multiple-choice and true/false questions automatically from text and image inputs using pre-trained NLP model weights",
+  features:["Automated question generation"],
+  picture: "../assets/quickmark.jpg",
+  technologies: ["Python", "TensorFlow", "Google Collab", "Java"],
+  link:"https://github.com/greenshe11/Quick-Mark"
+},
+  {
+  tags: ["data-analyst"],
+  title:"Online Procurement Tracking System",
+  desc:"Designed dual databases (Regular and SPLIT/Project-based) tracking 300+ procurement documents across 5 offices, with real-time status monitoring from submission to cash release — processing 50+ requests per sheet monthly",
+  features:["Automated question generation"],
+  picture: "../assets/opts.png",
+  technologies: ["GoogleAppScript", "Google Sheets", "JavaScript"],
+  link:"https://github.com/greenshe11/Quick-Mark"
+  },
+  {  
+  tags: ["data-analyst", "developer"],
+  title:"Automatic Question Generator Web App",
+  desc:"Generated multiple-choice and true/false questions automatically from text and image inputs using pre-trained NLP model weights",
+  features:["Automated question generation"],
+  picture: "../assets/AutomaticQuestionGenerator.png",
+  technologies: ["Python", "OCR", "Flask", "Tessaract", "HTML"],
+  link:"https://github.com/HermonioKJ/Automatic-Question-Generator"
+},
+  {  
+  tags: ["data-analyst", "developer"],
+  title:"Real-Time Pest & Disease Detection — Soursop",
+  desc:" Created appropriate dataset and training of YOLOv8 model. Designed a web app detecting soursop pests and diseases in real time, achieving 90%+ detection accuracy.",
+  features:["Automated question generation"],
+  picture: "../assets/Soursop.png",
+  technologies: ["Python", "Flask", "HTML", "TensorFlow", "Javascript"],
+  link:"https://github.com/HermonioKJ/Web-App-Soursop-Fruit-Disease-and-Pest-Detector"
+},
+  {  
+  tags: ["data-analyst", "developer"],
+  title:"Hybrid Soil Type Classification System",
+  desc:"  Combined MobileNetV2 feature extraction with SVM classification to identify soil types with 95%+ accuracy on user training data.",
+  features:["Automated question generation"],
+  picture: "../assets/soil.png",
+  technologies: ["Python", "Google Collab", "HTML"],
+  link:"https://github.com/HermonioKJ/Soil-Type-Classification-using-Hybrid-MobileNetV2-SVM"
+}
+  ]
+
+const pictures = [
+  {
+    name: "test",
+    url:"../assets/CARP.png" ,
+  },
+  {
+    name: "test",
+    url: "../assets/soil.png",
+  },
+  {
+    name: "test",
+    url: "../assets/soil.png",
+  }
+]
+
+const Awards = [
+  {  
+  logo: "../assets/hack4gov2.png",
+  url:"https://www.facebook.com/Ncertgovph/posts/pfbid02A9h7WM9PhcjSu45U6NYFbmvgbRbv1qxhrnzBwxzTgmaL7h5ziUMDuXVsx8xWnwQPl",
+  title:"Hack4Gov2",
+  desc:"August 2024",
+  image: "../assets/hack4gov2-pic1.png",
+  body: "Regional Winner for Team Category and Highest Scorer & MVP for Individual Award"
+  },
+  {  
+  logo: "../assets/isatech.jpg",
+  url:"https://www.facebook.com/TheTechnovator/posts/pfbid033wquhLPqHqMpHjMThNLBHf6ust65Edsbwhyt3rv43fssJ82TpTGwM8xqu6dDyzv2l",
+  title:"ISATech Society",
+  desc:"January 2024",
+  image: "../assets/isatech-pic1.jpg",
+  body: "Founder & Vice President for the organization focusing on startups and hackathons."
+  },
+  {  
+  logo: "../assets/DAR.png",
+  url:"https://www.facebook.com/darregion6/posts/pfbid0a8V2zYbRvFjsGgGPHb9T5MF654f5aLyAPXcqj7RfUUGvcW1ozMPBxE9Mi8nUC9i9l",
+  title:"DAR Region VI",
+  desc:"January 2024",
+  image: "../assets/dar-pic1.jpg",
+  body: "Recognized among regional office staff for outstanding collaboration and reliability to team performance."
+  },
+]
+
+const data = { Roles, 
+  works: works.map((work, index) => ({...work, ID : index + 1})),
+  pictures: pictures.map((pic, index) => ({...pic, ID: index + 1})),
+  Awards
+};
+
+export default data;

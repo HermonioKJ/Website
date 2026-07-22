@@ -1,55 +1,30 @@
-import { CreateStatCard } from './components.js';
+import { CreateAwardsCard , CreateGallery, CreateImageinGallery, CreateStatCard, CreateWorkCard } from './components.js';
+import Data from './data.js';
 
-//change background on hover
-const Roles = {
-  developer: { 
-    PrimColor: "#0369A1", SecColor: "#E0F2FE", ThrdColor: "#B8D7FF",
-    stats: [
-      { number: "10+", label: "Projects Built" },
-      { number: "3+", label: "Databases Developed" },
-      { number: "500+", label: "Real-time IoT Users" },
-      { number: "1.5k+", label: "Land Records Managed" },
-      { number: "300+", label: "Procurement Docs Tracked" },
-      { number: "3", label: "Websites Deployed" },
-    ]
-  },
-  designer: { 
-    PrimColor: "#BD364E", SecColor: "#FDF2F8", ThrdColor: "#FFBEE1",
-    stats: [
-      { number: "100+", label: "Graphics Created" },
-      { number: "3", label: "Figma Sites Launched" },
-      { number: "5+", label: "Events Produced" },
-      { number: "500+", label: "Avg Live Viewers" },
-      { number: "100%", label: "On Site Delivery" },
-      { number: "3+", label: "National Events Conducted" },
-    ]
-  },
-  "data-analyst": { 
-    PrimColor: "#694BA4", SecColor: "#EEF2FF", ThrdColor: "#BCC7EA",
-    stats: [
-      { number: "30K+", label: "Records Centralized" },
-      { number: "94%", label: "Faster Processing" },
-      { number: "100+", label: "Reports Delivered" },
-      { number: "6", label: "Hackathons Competed" },
-      { number: "Top 6", label: "Nationwide Ranking" },
-      { number: "95%+", label: "ML Model Accuracy" },
-    ]
-  }
-};
+const { Roles, works, pictures, Awards } = Data;
 
+console.log(Awards)
+
+//role buttons
 let activeRole = null; //null state
 
+//create stat cards for selected role
 function RenderRoleStat(ActiveRole) {
   const statsGrid = document.querySelector('.stats-grid');
   statsGrid.innerHTML = Roles[ActiveRole]?.stats.map(stat => CreateStatCard(stat.number, stat.label)).join('') || '';
 }
+
+//placeholder default on basic load
+RenderRoleStat('Default');
 
 const buttons = document.querySelectorAll('.heroButtons button'); // remove herocircle
 const heroGradient = document.querySelector('.heroGradient');
 const herocircle = document.querySelector('.herocircle');
 const aboutme = document.querySelector('.aboutme');
 const h1 = document.querySelector('h1, .heroGradient h1');
-    
+  
+
+//function to apply respective colors based on active role
 function ApplyRoleColors(role) {
     document.documentElement.style.setProperty('--PrimColor', role.PrimColor);
     document.documentElement.style.setProperty('--SecColor', role.SecColor);
@@ -60,7 +35,9 @@ function ApplyRoleColors(role) {
     h1.style.color = role.PrimColor;
 }
 
+//make a button for each role
 buttons.forEach(btn => {
+
   //when hovering mouse; change background
   btn.addEventListener('mouseenter', () => {
     const role = Roles[btn.dataset.role];
@@ -77,7 +54,7 @@ buttons.forEach(btn => {
       })
     });
 
-    //when not hovering return to normal css
+  //when not hovering return to normal css
   btn.addEventListener('mouseleave', () => {
     if (activeRole){
       ApplyRoleColors(activeRole);
@@ -90,14 +67,72 @@ buttons.forEach(btn => {
     }
     });
 
-    //when clicked, change the background and keep it that way.
+  //when clicked, change the background and keep it that way.
   btn.addEventListener('click', () => {
     const role = Roles[btn.dataset.role];
     ApplyRoleColors(role);
     activeRole = role;
     RenderRoleStat(btn.dataset.role);
-      document.querySelector('#aboutme').scrollIntoView({ behavior: 'smooth' });
+    document.querySelector('#aboutme').scrollIntoView({ behavior: 'smooth' });
+    RenderWorks(btn.dataset.role);
     })
   })
 
 
+
+let swiperInstance = null;
+
+function InitSwiper() {
+  if (swiperInstance) {
+    swiperInstance.destroy(true, true);  // destroy old instance
+    swiperInstance = null;
+  }
+  
+  swiperInstance = new Swiper('.swiper', {
+    direction: 'horizontal',
+    loop: false,
+    centeredSlides: true,
+    slidesPerView: 1.25,
+    spaceBetween: 100,
+    pagination: { el: '.swiper-pagination', clickable: true },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+  });
+}
+
+function RenderWorks(activerole) {
+  const portfolioGrid = document.querySelector('.portfolio-grid');
+
+  if (activerole === 'designer') {
+    portfolioGrid.innerHTML = CreateGallery(pictures);
+    InitSwiper();
+    return;
+  }
+
+  if (activerole === null) {
+    portfolioGrid.innerHTML = works
+      .map(work => CreateWorkCard(work.title, work.picture, work.tags.join(', '), work.desc, work.technologies, work.features, work.ID, work.link))
+      .join('') + CreateGallery(pictures);
+    InitSwiper();
+    return;
+  }
+
+  portfolioGrid.innerHTML = works
+    .filter(work => work.tags.includes(activerole))
+    .map(work => CreateWorkCard(work.title, work.picture, work.tags.join(', '), work.desc, work.technologies, work.features, work.ID, work.link))
+    .join('');
+}
+
+RenderWorks(null);
+
+//Render Awards
+function RenderAwards(awards) {
+  const awardsGrid = document.querySelector('.awards-grid');
+  awardsGrid.innerHTML = awards.map(award => CreateAwardsCard(
+    award.logo, award.url, award.title, award.image, award.desc, award.body
+  )).join('');
+}
+
+RenderAwards(Awards);
