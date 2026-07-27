@@ -53,7 +53,11 @@ const works =[
   title:"Inclusive Partnership for Agrarian Reform Communities (IPARC) Data Management System ",
   desc:"Centralized 30,000+ rows from 10+ data sheets into one unified platform — reduced data consolidation and validation time from 3 days to 3 hours (94% time reduction), eliminating manual cross-sheet errors",
   features:["Synced sheets for uniform data entry"],
-  picture: "../assets/dar-pic1.jpg",
+  picture: [
+    "../assets/dar-pic1.jpg",
+    "../assets/dar-pic1.jpg",
+    "../assets/dar-pic1.jpg"
+],
   technologies: ["GoogleAppScript", "Google Sheets", "Javascript"],
   link:""
 },
@@ -62,7 +66,11 @@ const works =[
   title:"Automatic Question Generator Web App",
   desc:"Managed and developed three developers (including myself). Generated multiple-choice and true/false questions automatically from text and image inputs using pre-trained NLP model weights",
   features:["Automated question generation"],
-  picture: "../assets/quickmark.jpg",
+  picture: [
+    "../assets/quickmark.jpg",
+    "../assets/quickmark.jpg",
+    "../assets/quickmark.jpg"
+  ],
   technologies: ["Python", "TensorFlow", "Google Collab", "Java"],
   link:"https://github.com/greenshe11/Quick-Mark"
 },
@@ -71,16 +79,23 @@ const works =[
   title:"Online Procurement Tracking System",
   desc:"Designed dual databases (Regular and SPLIT/Project-based) tracking 300+ procurement documents across 5 offices, with real-time status monitoring from submission to cash release — processing 50+ requests per sheet monthly",
   features:["Automated question generation"],
-  picture: "../assets/opts.png",
+  picture: [
+    "../assets/opts.png",
+    "../assets/opts.png",
+    "../assets/opts.png"
+  ],
   technologies: ["GoogleAppScript", "Google Sheets", "JavaScript"],
-  link:"https://github.com/greenshe11/Quick-Mark"
+  link:""
   },
   {  
   tags: ["data-analyst", "developer"],
   title:"Automatic Question Generator Web App",
   desc:"Generated multiple-choice and true/false questions automatically from text and image inputs using pre-trained NLP model weights",
   features:["Automated question generation"],
-  picture: "../assets/AutomaticQuestionGenerator.png",
+  picture: [
+    "../assets/AutomaticQuestionGenerator.png",
+    "../assets/AutomaticQuestionGenerator.png",
+    "../assets/AutomaticQuestionGenerator.png"],
   technologies: ["Python", "OCR", "Flask", "Tessaract", "HTML"],
   link:"https://github.com/HermonioKJ/Automatic-Question-Generator"
 },
@@ -89,7 +104,10 @@ const works =[
   title:"Real-Time Pest & Disease Detection — Soursop",
   desc:" Created appropriate dataset and training of YOLOv8 model. Designed a web app detecting soursop pests and diseases in real time, achieving 90%+ detection accuracy.",
   features:["Automated question generation"],
-  picture: "../assets/Soursop.png",
+  picture: [
+    "../assets/Soursop.png",
+    "../assets/Soursop.png",
+    "../assets/Soursop.png"],
   technologies: ["Python", "Flask", "HTML", "TensorFlow", "Javascript"],
   link:"https://github.com/HermonioKJ/Web-App-Soursop-Fruit-Disease-and-Pest-Detector"
 },
@@ -98,7 +116,11 @@ const works =[
   title:"Hybrid Soil Type Classification System",
   desc:"  Combined MobileNetV2 feature extraction with SVM classification to identify soil types with 95%+ accuracy on user training data.",
   features:["Automated question generation"],
-  picture: "../assets/soil.png",
+  picture: [
+    "../assets/soil.png", 
+    "../assets/soil.png", 
+    "../assets/soil.png"
+  ],
   technologies: ["Python", "Google Collab", "HTML"],
   link:"https://github.com/HermonioKJ/Soil-Type-Classification-using-Hybrid-MobileNetV2-SVM"
 }

@@ -7,19 +7,17 @@ export function CreateStatCard (number, header) {
     `;
 }
 
-export function CreateWorkCard (title, picture, tag, desc, technologies, features, ID, link) {
-    return `
-    <a href="${link}" style="text-decoration: none; color: inherit;">
-    <div class="PortfolioBox">
-        <img class="PortfolioIMG" src="${picture}" alt="${title}">
-        <div style="display: flex; gap:1vh; flex-direction: column; justify-content: center;">
-            <h1> ${title} </h1>
-            <h2> ${desc} </h2>
-            <h3> Tech used: ${technologies.join(", ")} </h3>
-        </div>
+export function CreateWorkCard(title, picture, tag, desc, technologies, features, ID, link) {
+  return `
+    <div class="portfolioBox" data-id="${ID}" style="cursor: pointer;">
+      <img class="portfolioIMG" src="${picture}" alt="${title}">
+      <div style="display: flex; gap:1vh; flex-direction: column; justify-content: center;">
+        <h1>${title}</h1>
+        <h2>${desc}</h2>
+        <h3>Tech used: ${technologies.join(", ")}</h3>
+      </div>
     </div>
-    </a>
-    `
+  `;
 }
 
 export function CreateImageinGallery (url, name) {

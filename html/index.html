@@ -11,13 +11,13 @@
         <!-- hero section frame -->
         <div class="hero">
             <div style="position: relative; z-index: 3;" class="heroGradient">        
-                <h1 style="margin-top: clamp(1vh, 17vh, 200px);" >Hello! I am Kevin!</h1>
+                <h1 style="margin-top: clamp(1vh, 17vh, 200px);     animation: float 3s ease-in-out infinite;" >Hello! I am Kevin!</h1>
                 <div class="heroIMGContainer"></div>
                 <div class="herocircle"></div>
-                <div class="heroButtons">
-                    <button data-role="developer"> < developer > </button>
-                    <button data-role="designer"> Designer </button>
-                    <button data-role="data-analyst"> (DataAnalyst) </button>
+                <div class="heroButtons" style="animation: float 2s ease-in-out infinite;;">
+                    <a href="#aboutme"><button data-role="developer"> < developer > </button></a>
+                    <a href="#aboutme"><button data-role="designer"> Designer </button></a>
+                    <a href="#aboutme"><button data-role="data-analyst"> (DataAnalyst) </button></a> 
                 </div>
             </div>
         </div>
@@ -40,17 +40,27 @@
 
         <!-- awards section -->
         <h1>Awards & Recognition</h1>
-        <div class="awards-grid" style="margin-bottom: 10vh;">
+        <div class="awards-grid" style="margin-bottom: 25vh;">
  
         </div>
     </div>
 
-    <!-- work exp
+    <!-- work exp -->
         <div class="aboutme">
             <h1 style="color: #f4f4f4;">Work Experience</h1>
-        </div> -->
+        </div>
+
+
+        
     </div>
     <script type="module" src="../scripts.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-    </body>
-</html>>
+   
+    <div class="modal" id="workModal">
+    <div class="modalContent">
+        <button class="modalClose" id="closeModal">✕</button>
+        <div class="modalBody" id="modalBody"></div>
+    </div>
+    </div>    
+</body>
+</html>
