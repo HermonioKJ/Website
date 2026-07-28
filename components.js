@@ -58,3 +58,34 @@ export function CreateAwardsCard (logo, url, title, image, desc, body){
     </a>
     `
 }
+
+export function CreateWorkModal (work){
+  return `
+    <div class="modalInfo">
+      <h1>${work.title}</h1>
+      <p><strong>Tech:</strong> ${work.technologies.join(', ')}</p>
+    </div>
+    <div class="swiper modalSwiper">
+      <div class="swiper-wrapper">
+        ${work.picture.map(pic => `
+          <div class="swiper-slide">
+            <img src="${pic}" style="width:100%; border-radius:10px;">
+          </div>
+        `).join('')}
+      </div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+    <div class="modalInfo">
+      <p>${work.desc}</>
+      <p><strong>Features:</strong> ${work.features.join(';')}</p>
+      ${work.link ? `
+      <a style= "display:flex; justify-content:flex-end; text-decoration: none; padding-right: 5vw; padding-bottom: 1vh" href="${work.link}" target="_blank" style="text-decoration:none;">
+        <button style="display:flex; justify-content:flex-end; padding:5px 20px; cursor:pointer; border-radius: 5px; font-size: clamp(12px, 1vw, 100px);">
+          View Project →
+        </button>
+      </a>` : ''}
+  </div>
+  `
+}

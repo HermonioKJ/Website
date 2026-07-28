@@ -52,11 +52,13 @@ const works =[
   tags: ["developer", "data-analyst"],
   title:"Inclusive Partnership for Agrarian Reform Communities (IPARC) Data Management System ",
   desc:"Centralized 30,000+ rows from 10+ data sheets into one unified platform — reduced data consolidation and validation time from 3 days to 3 hours (94% time reduction), eliminating manual cross-sheet errors",
-  features:["Synced sheets for uniform data entry"],
+  features:["Synced sheets for uniform data entry", "Automatic Geocoding & Mapping"],
   picture: [
-    "../assets/dar-pic1.jpg",
-    "../assets/dar-pic1.jpg",
-    "../assets/dar-pic1.jpg"
+    "../assets/iparc-1.png",
+    "../assets/IPARC-5.png",
+    "../assets/iparc-3.png",
+    "../assets/iparc4.png",
+    "../assets/IPARC-2.png",
 ],
   technologies: ["GoogleAppScript", "Google Sheets", "Javascript"],
   link:""
@@ -64,14 +66,15 @@ const works =[
   {
   tags: ["developer", "data-analyst"],
   title:"Automatic Question Generator Web App",
-  desc:"Managed and developed three developers (including myself). Generated multiple-choice and true/false questions automatically from text and image inputs using pre-trained NLP model weights",
-  features:["Automated question generation"],
+  desc:"Automated test making based on prescribed or user-defined templates and checking test papers using a camera phone for teachers using Python, KivyMD, OCR, and a custom CNN model completed in under 3 months.",
+  features:["Automated question generation", "Test Paper Checking using Phone Camera", "Test"],
   picture: [
     "../assets/quickmark.jpg",
-    "../assets/quickmark.jpg",
-    "../assets/quickmark.jpg"
+    "../assets/quickmark-1.png",
+    "../assets/quickmark-2.png",
+    "../assets/quickmark-4.png"
   ],
-  technologies: ["Python", "TensorFlow", "Google Collab", "Java"],
+  technologies: ["Python", "TensorFlow", "KivyMD", "OCR", "Deep Learning"],
   link:"https://github.com/greenshe11/Quick-Mark"
 },
   {
@@ -81,8 +84,8 @@ const works =[
   features:["Automated question generation"],
   picture: [
     "../assets/opts.png",
-    "../assets/opts.png",
-    "../assets/opts.png"
+    "../assets/opts-2.png",
+    "../assets/opts-3.png"
   ],
   technologies: ["GoogleAppScript", "Google Sheets", "JavaScript"],
   link:""
@@ -91,11 +94,11 @@ const works =[
   tags: ["data-analyst", "developer"],
   title:"Automatic Question Generator Web App",
   desc:"Generated multiple-choice and true/false questions automatically from text and image inputs using pre-trained NLP model weights",
-  features:["Automated question generation"],
+  features:["Automated question generation", "Customized question dataset", "OCR Image Scanning", "Context Reading"],
   picture: [
     "../assets/AutomaticQuestionGenerator.png",
-    "../assets/AutomaticQuestionGenerator.png",
-    "../assets/AutomaticQuestionGenerator.png"],
+    "../assets/AutomaticQuestionGenerator-2.png",
+    "../assets/AutomaticQuestionGenerator-3.png"],
   technologies: ["Python", "OCR", "Flask", "Tessaract", "HTML"],
   link:"https://github.com/HermonioKJ/Automatic-Question-Generator"
 },
@@ -106,8 +109,10 @@ const works =[
   features:["Automated question generation"],
   picture: [
     "../assets/Soursop.png",
-    "../assets/Soursop.png",
-    "../assets/Soursop.png"],
+    "../assets/Soursop-3.png",
+    "../assets/Soursop-4.png",
+    "../assets/Soursop-5.png",
+  ],
   technologies: ["Python", "Flask", "HTML", "TensorFlow", "Javascript"],
   link:"https://github.com/HermonioKJ/Web-App-Soursop-Fruit-Disease-and-Pest-Detector"
 },

@@ -1,4 +1,4 @@
-import { CreateAwardsCard , CreateGallery, CreateImageinGallery, CreateStatCard, CreateWorkCard } from './components.js';
+import { CreateAwardsCard , CreateGallery, CreateImageinGallery, CreateStatCard, CreateWorkCard, CreateWorkModal } from './components.js';
 import Data from './data.js';
 const { Roles, works, pictures, Awards } = Data;
 
@@ -48,7 +48,6 @@ buttons.forEach(btn => {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         ApplyRoleColors(role);
-        RenderRoleStat(btn.dataset.role);
         });
       })
     });
@@ -57,6 +56,7 @@ buttons.forEach(btn => {
   btn.addEventListener('mouseleave', () => {
     if (activeRole){
       ApplyRoleColors(activeRole);
+
     }
     else{
     heroGradient.classList.remove('hovered');
@@ -65,6 +65,7 @@ buttons.forEach(btn => {
     h1.style.color = '';
     RenderRoleStat('Default')
     document.documentElement.style.setProperty('--ThrdColor', "#6C81D1");
+    document.documentElement.style.setProperty('--SecColor', "#FFFFFF");
     }
     });
 
@@ -149,7 +150,7 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.01 });
 
 // select elements to be animated
-document.querySelectorAll('.awardsBox, .portfolio-grid, .stats-grid, a,  h1, h2, h3, .swiper').forEach(el => {
+document.querySelectorAll('.awardsBox, .portfolio-grid, .stats-grid, a,  h1, h2, h3, .swiper, .portfolioIMG ').forEach(el => {
   observer.observe(el);
 });
 
@@ -157,41 +158,24 @@ const modal = document.querySelector('#workModal');
 const modalBody = document.querySelector('#modalBody');
 
 function OpenWorkModal(work) {
-  modalBody.innerHTML = `
-    <div class="swiper modalSwiper">
-      <div class="swiper-wrapper">
-        ${work.picture.map(pic => `
-          <div class="swiper-slide">
-            <img src="${pic}" style="width:100%; border-radius:10px;">
-          </div>
-        `).join('')}
-      </div>
-      <div class="swiper-pagination"></div>
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-button-next"></div>
-    </div>
-    <h1>${work.title}</h1>
-    <p>${work.desc}</p>
-    <p>Features:</p>
-    <ul>${work.features.map(f => `<li>${f}</li>`).join('')}</ul>
-    <p><strong>Tech:</strong> ${work.technologies.join(', ')}</p>
-    ${work.link ? `
-  <a style= "display:flex; justify-content:flex-end; text-decoration: none" href="${work.link}" target="_blank" style="text-decoration:none;">
-    <button style="display:flex; justify-content:flex-end; padding:5px 20px; cursor:pointer; border-radius: 5px">
-      View Project →
-    </button>
-  </a>` : ''}
-  `;
+  modalBody.innerHTML = CreateWorkModal(work);
   modal.classList.add('active');
 
   // init swiper after modal renders
   new Swiper('.modalSwiper', {
-    loop: false,
+    loop: work.picture.length > 3,
     pagination: { el: '.swiper-pagination', clickable: true },
     navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
+      nextEl: '',
+      prevEl: '',
     },
+    centeredSlides: true,
+    slidesPerView: 1.5,
+    spaceBetween: 25,
+    autoplay: {
+      delay: 3000,       
+      disableOnInteraction: false,  
+      },
   });
 }
 
@@ -199,11 +183,11 @@ document.querySelector('#closeModal').addEventListener('click', () => {
   modal.classList.remove('active');
 });
 
-// close on backdrop click
 modal.addEventListener('click', (e) => {
   if (e.target === modal) modal.classList.remove('active');
 });
 
+//eventlistener for modal
 document.querySelector('.portfolio-grid').addEventListener('click', (e) => {
   const box = e.target.closest('.portfolioBox');
   if (box) {
@@ -211,4 +195,55 @@ document.querySelector('.portfolio-grid').addEventListener('click', (e) => {
     const work = works.find(w => w.ID === id);
     if (work) OpenWorkModal(work);
   }
+});
+
+const zoomOverlay = document.querySelector('#zoomOverlay');
+
+let isDragging = false;
+let hasDragged = false; // tracks whether a drag happened, so we don't close on drag-release
+let startX = 0, startY = 0;
+let offsetX = 0, offsetY = 0;
+
+modalBody.addEventListener('click', (e) => {
+  const img = e.target.closest('.modalSwiper img');
+  if (!img) return;
+
+  offsetX = 0;
+  offsetY = 0;
+  zoomOverlay.innerHTML = `<img src="${img.src}" class="zoomedImg">`;
+  zoomOverlay.classList.add('active');
+
+  const zoomedImg = zoomOverlay.querySelector('.zoomedImg');
+
+  zoomedImg.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    hasDragged = false;
+    startX = e.clientX - offsetX;
+    startY = e.clientY - offsetY;
+    zoomedImg.setPointerCapture(e.pointerId);
+    zoomedImg.classList.add('dragging');
+  });
+
+  zoomedImg.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    hasDragged = true;
+    offsetX = e.clientX - startX;
+    offsetY = e.clientY - startY;
+    zoomedImg.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+  });
+
+  zoomedImg.addEventListener('pointerup', () => {
+    isDragging = false;
+    zoomedImg.classList.remove('dragging');
+  });
+});
+
+zoomOverlay.addEventListener('click', (e) => {
+  // don't close if the user just finished dragging the image
+  if (hasDragged) {
+    hasDragged = false;
+    return;
+  }
+  zoomOverlay.classList.remove('active');
+  zoomOverlay.innerHTML = '';
 });

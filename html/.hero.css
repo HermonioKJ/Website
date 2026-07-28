@@ -489,7 +489,7 @@ body {
 .modalContent {
   background: white;
   border-radius: 20px;
-  padding: 20px;
+  padding: 2vw 0vw;
   width: clamp(400px, 85vw, 800px);
   max-height: 90vh;
   overflow-y: auto;
@@ -504,6 +504,7 @@ body {
   border: none;
   font-size: 24px;
   cursor: pointer;
+  z-index: 100;
 }
 
 .modalSwiper .swiper-slide img {
@@ -519,15 +520,60 @@ body {
   height: auto;
 }
 
-.modal h1{
+.modalInfo h1{
     font-family: 'Poppins', sans-serif;
     font-size: clamp(20px, 2vw, 100px);
     line-height: 1;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.05em;
+    text-align: left;
+    padding-right: 50px;
+    padding-left: clamp(10px, 5vw, 40px);
 }
 
-.modal h2{
+.modalInfo p, ul, li{
     font-family: 'Poppins', sans-serif;
     font-size: clamp(12px, 1vw, 32px);
+    letter-spacing: -0.05em;
+    text-align: left;
+    padding-left: clamp(10px, 5vw, 40px);
+    padding-right: 5vw;
 }
+
+/* zoom overlay */
+.zoomOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 150;
+}
+
+.zoomOverlay.active {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  width: 150vw;
+  height: auto;
+}
+
+.modalSwiper .swiper-slide img {
+  cursor: zoom-in;
+}
+
+.modalSwiper .swiper-slide img.zoomed {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 90vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  cursor: zoom-out;
+}
+
 
