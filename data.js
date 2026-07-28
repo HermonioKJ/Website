@@ -106,7 +106,7 @@ const works =[
   tags: ["data-analyst", "developer"],
   title:"Real-Time Pest & Disease Detection — Soursop",
   desc:" Created appropriate dataset and training of YOLOv8 model. Designed a web app detecting soursop pests and diseases in real time, achieving 90%+ detection accuracy.",
-  features:["Automated question generation"],
+  features:["Real time disease detected", "Object detection", "Custom dataset creation", "Transfer Learning"],
   picture: [
     "../assets/Soursop.png",
     "../assets/Soursop-3.png",
@@ -118,16 +118,16 @@ const works =[
 },
   {  
   tags: ["data-analyst", "developer"],
-  title:"Hybrid Soil Type Classification System",
-  desc:"  Combined MobileNetV2 feature extraction with SVM classification to identify soil types with 95%+ accuracy on user training data.",
+  title:"Online Employment E-Payslip",
+  desc:"    Designed and deployed a self-service payslip dashboard for 200+ employees, replacing manual payslip distribution with real-time, on-demand access. Implemented a dual-factor lookup (Employee ID + Birthdate) as a lightweight authentication layer, safeguarding sensitive salary data without requiring a full login system.",
   features:["Automated question generation"],
   picture: [
-    "../assets/soil.png", 
-    "../assets/soil.png", 
-    "../assets/soil.png"
+    "../assets/dar.png", 
+    "../assets/payslip-1.png", 
+    "../assets/payslip-2.png"
   ],
-  technologies: ["Python", "Google Collab", "HTML"],
-  link:"https://github.com/HermonioKJ/Soil-Type-Classification-using-Hybrid-MobileNetV2-SVM"
+  technologies: ["Office", "Power Apps", "Office List"],
+  link:""
 }
   ]
 
