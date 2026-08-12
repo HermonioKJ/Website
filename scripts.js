@@ -7,12 +7,6 @@ console.log(Awards)
 //role buttons
 let activeRole = null; //null state
 
-//create stat cards for selected role
-function RenderRoleStat(ActiveRole) {
-  const statsGrid = document.querySelector('.stats-grid');
-  statsGrid.innerHTML = Roles[ActiveRole]?.stats.map(stat => CreateStatCard(stat.number, stat.label)).join('') || '';
-}
-
 //placeholder default on basic load
 RenderRoleStat('Default');
 
@@ -34,6 +28,23 @@ function ApplyRoleColors(role) {
     h1.style.color = role.PrimColor;
 }
 
+function ResetRoleColors(){
+ heroGradient.classList.remove('hovered');
+    herocircle.classList.remove('hovered');
+    aboutme.classList.remove('hovered');
+    h1.style.color = '';
+    RenderRoleStat('Default')
+    document.documentElement.style.setProperty('--ThrdColor', "#6C81D1");
+    document.documentElement.style.setProperty('--SecColor', "#FFFFFF");
+}
+
+//create stat cards for selected role
+function RenderRoleStat(ActiveRole) {
+  const statsGrid = document.querySelector('.stats-grid');
+  statsGrid.innerHTML = Roles[ActiveRole]?.stats.map(stat => CreateStatCard(stat.number, stat.label)).join('') || '';
+}
+
+
 //make a button for each role
 buttons.forEach(btn => {
 
@@ -48,6 +59,7 @@ buttons.forEach(btn => {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         ApplyRoleColors(role);
+        RenderRoleStat(btn.dataset.role);
         });
       })
     });
@@ -59,28 +71,27 @@ buttons.forEach(btn => {
 
     }
     else{
-    heroGradient.classList.remove('hovered');
-    herocircle.classList.remove('hovered');
-    aboutme.classList.remove('hovered');
-    h1.style.color = '';
-    RenderRoleStat('Default')
-    document.documentElement.style.setProperty('--ThrdColor', "#6C81D1");
-    document.documentElement.style.setProperty('--SecColor', "#FFFFFF");
+      ResetRoleColors();
     }
     });
 
   //when clicked, change the background and keep it that way.
   btn.addEventListener('click', () => {
     const role = Roles[btn.dataset.role];
+      if (activeRole === role) {
+        activeRole = null;
+        RenderWorks(null);
+      }else {
     ApplyRoleColors(role);
-    activeRole = role;
-    RenderRoleStat(btn.dataset.role);
-    RenderWorks(btn.dataset.role);
+        activeRole = role;
+        RenderRoleStat(btn.dataset.role);
+        RenderWorks(btn.dataset.role);
+      }
     })
   })
 
 
-
+//swiper for html gallery
 let swiperInstance = null;
 
 function InitSwiper() {
@@ -91,14 +102,18 @@ function InitSwiper() {
   
   swiperInstance = new Swiper('.swiper', {
     direction: 'horizontal',
-    loop: false,
+    loop: true,
     centeredSlides: true,
     slidesPerView: 1.25,
-    spaceBetween: 100,
+    spaceBetween: 50,
     pagination: { el: '.swiper-pagination', clickable: true },
     navigation: {
       nextEl: '.swiper-button-next',
       prevEl: '.swiper-button-prev',
+    },
+    autoplay: {
+      delay: 3000,       
+      disableOnInteraction: false,  
     },
   });
 }
@@ -197,6 +212,8 @@ document.querySelector('.portfolio-grid').addEventListener('click', (e) => {
   }
 });
 
+
+//zooming functionality for the html portfolio gallery
 const zoomOverlay = document.querySelector('#zoomOverlay');
 
 let isDragging = false;
@@ -246,4 +263,11 @@ zoomOverlay.addEventListener('click', (e) => {
   }
   zoomOverlay.classList.remove('active');
   zoomOverlay.innerHTML = '';
+});
+
+
+//zoom to top button
+document.querySelector('.ToTopButton').addEventListener('click', () => {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  ResetRoleColors();
 });

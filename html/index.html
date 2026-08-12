@@ -1,68 +1,76 @@
-<html>
-    <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./.hero.css">
+    <html>
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="./.hero.css">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
-    </head>
-    <body>
-    <div class="index">
-        <!-- hero section frame -->
-        <div class="hero">
-            <div style="position: relative; z-index: 3;" class="heroGradient">        
-                <h1 style="margin-top: clamp(1vh, 17vh, 200px);     animation: float 3s ease-in-out infinite;" >Hello! I am Kevin!</h1>
-                <div class="heroIMGContainer"></div>
-                <div class="herocircle"></div>
-                <div class="heroButtons" style="animation: float 2s ease-in-out infinite;;">
-                    <a href="#aboutme"><button data-role="developer"> < developer > </button></a>
-                    <a href="#aboutme"><button data-role="designer"> Designer </button></a>
-                    <a href="#aboutme"><button data-role="data-analyst"> (DataAnalyst) </button></a> 
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+        </head>
+        <body>
+        <div class="index">
+            <!-- hero section frame -->
+            <div class="hero">
+                <div style="position: relative; z-index: 3;" class="heroGradient">        
+                    <h1 style="margin-top: clamp(1vh, 17vh, 200px);     animation: float 3s ease-in-out infinite;" >Hello! I am Kevin!</h1>
+                    <div class="heroIMGContainer"></div>
+                    <div class="herocircle"></div>
+                    <div class="heroButtons" style="animation: float 2s ease-in-out infinite;;">
+                        <a href="#aboutme"><button data-role="developer"> < developer > </button></a>
+                        <a href="#aboutme"><button data-role="designer"> Designer </button></a>
+                        <a href="#aboutme"><button data-role="data-analyst"> (DataAnalyst) </button></a> 
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- About me section frame -->
-        <div class="aboutme">
-            <h1 id="aboutme" style="color:#f4f4f4" >About Me</h1>
-            <div class="stats-grid"></div>
-            <div style="width:100%; text-align: right; position:relative">
-                <a href="#works">
-                    <button class="SubButtons">View my works >>></button>
-                </a>
+            <!-- About me section frame -->
+            <div class="aboutme">
+                <h1 id="aboutme" style="color:#f4f4f4" >About Me</h1>
+                <div class="stats-grid"></div>
+                <div style="width:100%; text-align: right; position:relative">
+                    <a href="#works">
+                        <button class="SubButtons">View my works >>></button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- portfolio -->
+            <div class="white" id="works">
+            <h1>My Best Works</h1>
+            <div class="portfolio-grid"></div>
+
+            <!-- awards section -->
+            <h1>Awards & Recognition</h1>
+            <div class="awards-grid" style="margin-bottom: 25vh;">
+    
             </div>
         </div>
 
-        <!-- portfolio -->
-        <div class="white" id="works">
-        <h1>My Best Works</h1>
-        <div class="portfolio-grid"></div>
+        <!-- work exp -->
+            <div class="aboutme">
+                <h1 style="color: #f4f4f4; text-align: left;">Work Experience</h1>
+            </div>
 
-        <!-- awards section -->
-        <h1>Awards & Recognition</h1>
-        <div class="awards-grid" style="margin-bottom: 25vh;">
- 
         </div>
-    </div>
+    
+        <!-- modal -->
+        <div class="modal" id="workModal">
+        <div class="modalContent">
+            <button class="modalClose" id="closeModal">✕</button>
+            <div class="modalBody" id="modalBody"></div>
+        </div>
+        </div>    
 
-    <!-- work exp -->
-        <div class="aboutme">
-            <h1 style="color: #f4f4f4; text-align: left;">Work Experience</h1>
+        <div class="zoomOverlay" id="zoomOverlay"></div>
+
+
+        <div class="ToTopButton" style="position: fixed; bottom: 3vh; right: 3vw; cursor: pointer; background: #f4f4f4; border-radius:50px; padding:1vw" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <svg width="5vw" height="5vh" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 19V5M5 12L12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
         </div>
 
-    </div>
-   
-    <!-- modal -->
-    <div class="modal" id="workModal">
-    <div class="modalContent">
-        <button class="modalClose" id="closeModal">✕</button>
-        <div class="modalBody" id="modalBody"></div>
-    </div>
-    </div>    
 
-    <div class="zoomOverlay" id="zoomOverlay"></div>
-
-    <script type="module" src="../scripts.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-</body>
-</html>
+        <script type="module" src="../scripts.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    </body>
+    </html>>

@@ -134,15 +134,31 @@ const works =[
 const pictures = [
   {
     name: "test",
-    url:"../assets/CARP.png" ,
+    url:"../assets/4.png" ,
   },
   {
     name: "test",
-    url: "../assets/soil.png",
+    url: "../assets/5.png",
   },
   {
     name: "test",
-    url: "../assets/soil.png",
+    url: "../assets/6.png",
+  },
+    {
+    name: "test",
+    url: "../assets/7.png",
+  },
+  {
+    name: "test",
+    url: "../assets/1.png",
+  },
+    {
+    name: "test",
+    url: "../assets/2.png",
+  },
+      {
+    name: "test",
+    url: "../assets/3.png",
   }
 ]
 
