@@ -52,11 +52,11 @@ const works =[
   desc:"Centralized 30,000+ rows from 10+ data sheets into one unified platform — reduced data consolidation and validation time from 3 days to 3 hours (94% time reduction), eliminating manual cross-sheet errors",
   features:["Synced sheets for uniform data entry", "Automatic Geocoding & Mapping"],
   picture: [
-    "../assets/iparc-1.png",
-    "../assets/IPARC-5.png",
-    "../assets/iparc-3.png",
-    "../assets/iparc4.png",
-    "../assets/IPARC-2.png",
+    "./assets/iparc-1.png",
+    "./assets/IPARC-5.png",
+    "./assets/iparc-3.png",
+    "./assets/iparc4.png",
+    "./assets/IPARC-2.png",
 ],
   technologies: ["GoogleAppScript", "Google Sheets", "Javascript"],
   link:""
@@ -67,10 +67,10 @@ const works =[
   desc:"Automated test making based on prescribed or user-defined templates and checking test papers using a camera phone for teachers using Python, KivyMD, OCR, and a custom CNN model completed in under 3 months.",
   features:["Automated question generation", "Test Paper Checking using Phone Camera", "Test"],
   picture: [
-    "../assets/quickmark.jpg",
-    "../assets/quickmark-1.png",
-    "../assets/quickmark-2.png",
-    "../assets/quickmark-4.png"
+    "./assets/quickmark.jpg",
+    "./assets/quickmark-1.png",
+    "./assets/quickmark-2.png",
+    "./assets/quickmark-4.png"
   ],
   technologies: ["Python", "TensorFlow", "KivyMD", "OCR", "Deep Learning"],
   link:"https://github.com/greenshe11/Quick-Mark"
@@ -81,9 +81,9 @@ const works =[
   desc:"Designed dual databases (Regular and SPLIT/Project-based) tracking 300+ procurement documents across 5 offices, with real-time status monitoring from submission to cash release — processing 50+ requests per sheet monthly",
   features:["Automated question generation"],
   picture: [
-    "../assets/opts.png",
-    "../assets/opts-2.png",
-    "../assets/opts-3.png"
+    "./assets/opts.png",
+    "./assets/opts-2.png",
+    "./assets/opts-3.png"
   ],
   technologies: ["GoogleAppScript", "Google Sheets", "JavaScript"],
   link:""
@@ -94,9 +94,9 @@ const works =[
   desc:"Generated multiple-choice and true/false questions automatically from text and image inputs using pre-trained NLP model weights",
   features:["Automated question generation", "Customized question dataset", "OCR Image Scanning", "Context Reading"],
   picture: [
-    "../assets/AutomaticQuestionGenerator.png",
-    "../assets/AutomaticQuestionGenerator-2.png",
-    "../assets/AutomaticQuestionGenerator-3.png"],
+    "./assets/AutomaticQuestionGenerator.png",
+    "./assets/AutomaticQuestionGenerator-2.png",
+    "./assets/AutomaticQuestionGenerator-3.png"],
   technologies: ["Python", "OCR", "Flask", "Tessaract", "HTML"],
   link:"https://github.com/HermonioKJ/Automatic-Question-Generator"
 },
@@ -106,10 +106,10 @@ const works =[
   desc:" Created appropriate dataset and training of YOLOv8 model. Designed a web app detecting soursop pests and diseases in real time, achieving 90%+ detection accuracy.",
   features:["Real time disease detected", "Object detection", "Custom dataset creation", "Transfer Learning"],
   picture: [
-    "../assets/Soursop.png",
-    "../assets/Soursop-3.png",
-    "../assets/Soursop-4.png",
-    "../assets/Soursop-5.png",
+    "./assets/Soursop.png",
+    "./assets/Soursop-3.png",
+    "./assets/Soursop-4.png",
+    "./assets/Soursop-5.png",
   ],
   technologies: ["Python", "Flask", "HTML", "TensorFlow", "Javascript"],
   link:"https://github.com/HermonioKJ/Web-App-Soursop-Fruit-Disease-and-Pest-Detector"
@@ -120,9 +120,9 @@ const works =[
   desc:"    Designed and deployed a self-service payslip dashboard for 200+ employees, replacing manual payslip distribution with real-time, on-demand access. Implemented a dual-factor lookup (Employee ID + Birthdate) as a lightweight authentication layer, safeguarding sensitive salary data without requiring a full login system.",
   features:["Automated question generation"],
   picture: [
-    "../assets/dar.png", 
-    "../assets/payslip-1.png", 
-    "../assets/payslip-2.png"
+    "./assets/dar.png", 
+    "./assets/payslip-1.png", 
+    "./assets/payslip-2.png"
   ],
   technologies: ["Office", "Power Apps", "Office List"],
   link:""
@@ -132,57 +132,57 @@ const works =[
 const pictures = [
   {
     name: "test",
-    url:"../assets/4.png" ,
+    url:"./assets/4.png" ,
   },
   {
     name: "test",
-    url: "../assets/5.png",
+    url: "./assets/5.png",
   },
   {
     name: "test",
-    url: "../assets/6.png",
+    url: "./assets/6.png",
   },
     {
     name: "test",
-    url: "../assets/7.png",
+    url: "./assets/7.png",
   },
   {
     name: "test",
-    url: "../assets/1.png",
+    url: "./assets/1.png",
   },
     {
     name: "test",
-    url: "../assets/2.png",
+    url: "./assets/2.png",
   },
       {
     name: "test",
-    url: "../assets/3.png",
+    url: "./assets/3.png",
   }
 ]
 
 const Awards = [
   {  
-  logo: "../assets/hack4gov2.png",
+  logo: "./assets/hack4gov2.png",
   url:"https://www.facebook.com/Ncertgovph/posts/pfbid02A9h7WM9PhcjSu45U6NYFbmvgbRbv1qxhrnzBwxzTgmaL7h5ziUMDuXVsx8xWnwQPl",
   title:"Hack4Gov2",
   desc:"August 2024",
-  image: "../assets/hack4gov2-pic1.png",
+  image: "./assets/hack4gov2-pic1.png",
   body: "Regional Winner for Team Category and Highest Scorer & MVP for Individual Award"
   },
   {  
-  logo: "../assets/isatech.jpg",
+  logo: "./assets/isatech.jpg",
   url:"https://www.facebook.com/TheTechnovator/posts/pfbid033wquhLPqHqMpHjMThNLBHf6ust65Edsbwhyt3rv43fssJ82TpTGwM8xqu6dDyzv2l",
   title:"ISATech Society",
   desc:"January 2024",
-  image: "../assets/isatech-pic1.jpg",
+  image: "./assets/isatech-pic1.jpg",
   body: "Founder & Vice President for the organization focusing on startups and hackathons."
   },
   {  
-  logo: "../assets/DAR.png",
+  logo: "./assets/DAR.png",
   url:"https://www.facebook.com/darregion6/posts/pfbid0a8V2zYbRvFjsGgGPHb9T5MF654f5aLyAPXcqj7RfUUGvcW1ozMPBxE9Mi8nUC9i9l",
   title:"DAR Region VI",
   desc:"January 2024",
-  image: "../assets/dar-pic1.jpg",
+  image: "./assets/dar-pic1.jpg",
   body: "Recognized among regional office staff for outstanding collaboration and reliability to team performance."
   },
 ]
@@ -195,14 +195,14 @@ const EXP =[
     "Produced 100+ reports from the CCLOA Interim Eco-System Database — earned Top 6 nationwide for accuracy",
     "Resolved 20+ ICT support requests monthly across hardware, software, and connectivity",],
   address:"Regional IT Specialist | September 5, 2024 - September 30, 2026",
-  picture:"../assets/DAR.png",
+  picture:"./assets/DAR.png",
 },
   {
   title:"Mulave Studios",
   desc:[
     "Developed 3 websites for public institutions over 4 months, translating Figma designs into fully functional WordPress sites and landing pages."],
   address:"Wordpress Developer | August 1, 2024 - October 30, 2024",
-  picture:"../assets/mulave.png",
+  picture:"./assets/mulave.png",
 },
   {
   title:"INMASS Electronics Supply and Services",
@@ -210,7 +210,7 @@ const EXP =[
     "Developed an Android app, Quickmark, automating test making based on prescribed or user-defined templates and checking test papers using a camera phone for teachers using Python, KivyMD, OCR, and a custom CNN model completed in under 3 months."
  ,"Managed through weekly meetings with the developers throughout the full development lifecycle of 3 months."],
   address:"Software Engineer | February 1, 2024 - April 30, 2024",
-  picture:"../assets/inmass.png",
+  picture:"./assets/inmass.png",
 },
   ]
 
