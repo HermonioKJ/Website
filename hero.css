@@ -625,7 +625,7 @@ body {
   border-radius: 20px;
   grid-template-columns: 25% 75%;
   min-width: 0;
-  max-width: 90%;
+  max-width: 100%;
   gap:3vh;
   padding: clamp(2.5vh, 3vh, 8vh) clamp(2.5vw, 1.5vw, 6vw);
 }
