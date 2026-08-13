@@ -53,7 +53,7 @@ const works =[
   features:["Synced sheets for uniform data entry", "Automatic Geocoding & Mapping"],
   picture: [
     "./assets/iparc-1.png",
-    "./assets/IPARC-5.png",
+    "./assets/iparc-5.png",
     "./assets/iparc-3.png",
     "./assets/iparc4.png",
     "./assets/IPARC-2.png",
@@ -106,10 +106,10 @@ const works =[
   desc:" Created appropriate dataset and training of YOLOv8 model. Designed a web app detecting soursop pests and diseases in real time, achieving 90%+ detection accuracy.",
   features:["Real time disease detected", "Object detection", "Custom dataset creation", "Transfer Learning"],
   picture: [
-    "./assets/Soursop.png",
-    "./assets/Soursop-3.png",
-    "./assets/Soursop-4.png",
-    "./assets/Soursop-5.png",
+    "./assets/soursop.png",
+    "./assets/soursop-3.png",
+    "./assets/soursop-4.png",
+    "./assets/soursop-5.png",
   ],
   technologies: ["Python", "Flask", "HTML", "TensorFlow", "Javascript"],
   link:"https://github.com/HermonioKJ/Web-App-Soursop-Fruit-Disease-and-Pest-Detector"
@@ -120,7 +120,7 @@ const works =[
   desc:"    Designed and deployed a self-service payslip dashboard for 200+ employees, replacing manual payslip distribution with real-time, on-demand access. Implemented a dual-factor lookup (Employee ID + Birthdate) as a lightweight authentication layer, safeguarding sensitive salary data without requiring a full login system.",
   features:["Automated question generation"],
   picture: [
-    "./assets/dar.png", 
+    "./assets/DAR.png", 
     "./assets/payslip-1.png", 
     "./assets/payslip-2.png"
   ],
