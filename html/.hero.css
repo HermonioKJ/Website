@@ -23,7 +23,7 @@ body {
   height: 100vh;
   overflow: hidden;
 
-  background: url('../assets/heroBG2.png');
+  background: url('./assets/heroBG2.png');
     background-size: cover;
     background-position: center;
 }
@@ -120,7 +120,7 @@ body {
     width: clamp(500px, 65vw, 650px);
     height: clamp(500px, 60vw, 600px);
     z-index: 3;
-    background: url('../assets/hero.png');
+    background: url('./assets/hero.png');
     background-size: cover;
     background-position: center;
     animation: fadeUp 1s ease-in-out;
