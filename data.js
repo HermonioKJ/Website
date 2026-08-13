@@ -1,5 +1,3 @@
-
-
 const Roles = {
   developer: { 
     PrimColor: "#0369A1", SecColor: "#E0F2FE", ThrdColor: "#B8D7FF",
@@ -189,10 +187,38 @@ const Awards = [
   },
 ]
 
+const EXP =[
+  {
+  title:"Department of Agrarian Reform (DAR) Region VI",
+  desc:[
+    "Built 3+ internal databases (Office, Google Apps) managing 30,000+ records across 10+ offices",
+    "Produced 100+ reports from the CCLOA Interim Eco-System Database — earned Top 6 nationwide for accuracy",
+    "Resolved 20+ ICT support requests monthly across hardware, software, and connectivity",],
+  address:"Regional IT Specialist | September 5, 2024 - September 30, 2026",
+  picture:"../assets/DAR.png",
+},
+  {
+  title:"Mulave Studios",
+  desc:[
+    "Developed 3 websites for public institutions over 4 months, translating Figma designs into fully functional WordPress sites and landing pages."],
+  address:"Wordpress Developer | August 1, 2024 - October 30, 2024",
+  picture:"../assets/mulave.png",
+},
+  {
+  title:"INMASS Electronics Supply and Services",
+  desc:[
+    "Developed an Android app, Quickmark, automating test making based on prescribed or user-defined templates and checking test papers using a camera phone for teachers using Python, KivyMD, OCR, and a custom CNN model completed in under 3 months."
+ ,"Managed through weekly meetings with the developers throughout the full development lifecycle of 3 months."],
+  address:"Software Engineer | February 1, 2024 - April 30, 2024",
+  picture:"../assets/inmass.png",
+},
+  ]
+
 const data = { Roles, 
   works: works.map((work, index) => ({...work, ID : index + 1})),
   pictures: pictures.map((pic, index) => ({...pic, ID: index + 1})),
-  Awards
+  Awards,
+  EXP: EXP.map((exp, index) => ({...exp, ID : index + 1})),
 };
 
 export default data;

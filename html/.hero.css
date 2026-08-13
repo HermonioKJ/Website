@@ -10,7 +10,7 @@ body {
 }
 
 .index {
-  width: 100vw;
+  width: 100%;
   background: #F4F4F4;
   display: flex;
   flex-direction: column;
@@ -20,7 +20,7 @@ body {
   position: relative;
   display: flex;
   width: 100%;
-  height: 99vh;
+  height: 100vh;
   overflow: hidden;
 
   background: url('../assets/heroBG2.png');
@@ -189,7 +189,7 @@ body {
   }
 
 /* about me */
-.aboutme {
+.aboutme, .WorkSection {
   position:relative;
   width: 100%;
   min-height: 130vh;
@@ -583,4 +583,142 @@ body {
   cursor: zoom-out;
 }
 
+/* For button to Top */
+.ToTopButton {
+  transition: opacity 0.1s ease, visibility 0.1s ease;
+  opacity: 1;
+  visibility: visible;
+  position: fixed; 
+  bottom: 3vh; 
+  right: 3vw; 
+  cursor: pointer; 
+  background: #0369A1; 
+  border-radius:50px; 
+  padding:clamp(1px, 1vw, 5px);
+}
 
+.ToTopButton.hiddenBtn {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+
+/* Work Experience */
+.EXP-grid{
+  display: grid;
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-bottom: 25vh;
+  gap:5vh
+}
+
+.EXPBox > div {
+  min-width: 0;
+}
+
+.EXPBox {
+  display: grid;
+  background: #F4F4F4;
+  border-radius: 20px;
+  grid-template-columns: 25% 75%;
+  min-width: 0;
+  max-width: 90%;
+  gap:3vh;
+  padding: clamp(2.5vh, 3vh, 8vh) clamp(2.5vw, 1.5vw, 6vw);
+}
+
+.EXPIMG{
+    background-color: #d9d9d9;
+    max-width: 30vh;
+    border-radius: 15px;
+    min-width: 0;
+    max-width: 100%;
+    aspect-ratio: 16 / 16;
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* if width of the viewewr is less than 600px then go 1 grid per row */
+@media (max-width: 800px) {
+  .EXPBox {
+    grid-template-columns: 1fr; 
+    justify-content: center;
+    justify-items: center;
+    max-width: 100%;
+  }
+
+  .EXPIMG {
+    width: 40vw;
+    aspect-ratio: 16 / 16;
+  }
+
+}
+
+.EXP-grid h1{
+  font-family: 'inter', 'sans serif';
+  font-size: clamp(20px, 2.5vw, 100px);
+  text-align: left;
+  line-height: 1.0em;
+  letter-spacing: -0.05em;
+  margin:0;
+}
+
+.EXP-grid h2{
+  font-family: 'inter', 'sans serif';
+  font-size: clamp(12px, 1.3vw, 24px);
+  text-align: left;
+  font-weight: 400;
+  margin:0;
+}
+
+.EXP-grid li {
+  margin: 1vh 0 0;
+  font-family: 'inter', 'sans serif';
+  font-size: clamp(14px, 1.5vw, 32px);
+  color: #000000;
+  line-height: 1;
+  text-align: left;
+  padding-left: clamp(5px, 5vw, 10px);
+  padding-right: 0vw;
+}
+
+.ContactSection {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3vh;
+  background: #1E3A5F;
+  padding: 5vh;
+  box-sizing: border-box;
+}
+
+.ContactSection > * {
+  min-width: 0;
+}
+
+.ContactList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vh;
+}
+
+.ContactList a {
+  color: white;
+  text-decoration: none;
+  font-family: 'inter', 'sans serif';
+  font-size: clamp(14px, 1.3vw, 22px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ContactList a:hover {
+  text-decoration: underline;
+}

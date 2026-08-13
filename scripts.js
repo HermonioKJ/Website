@@ -1,8 +1,6 @@
-import { CreateAwardsCard , CreateGallery, CreateImageinGallery, CreateStatCard, CreateWorkCard, CreateWorkModal } from './components.js';
+import { CreateAwardsCard , CreateGallery, CreateImageinGallery, CreateStatCard, CreateWorkCard, CreateWorkModal, CreateEXPCard } from './components.js';
 import Data from './data.js';
-const { Roles, works, pictures, Awards } = Data;
-
-console.log(Awards)
+const { Roles, works, pictures, Awards, EXP } = Data;
 
 //role buttons
 let activeRole = null; //null state
@@ -164,7 +162,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.01 });
 
-// select elements to be animated
+//select elements to be animated
 document.querySelectorAll('.awardsBox, .portfolio-grid, .stats-grid, a,  h1, h2, h3, .swiper, .portfolioIMG ').forEach(el => {
   observer.observe(el);
 });
@@ -176,7 +174,7 @@ function OpenWorkModal(work) {
   modalBody.innerHTML = CreateWorkModal(work);
   modal.classList.add('active');
 
-  // init swiper after modal renders
+//init swiper after modal renders
   new Swiper('.modalSwiper', {
     loop: work.picture.length > 3,
     pagination: { el: '.swiper-pagination', clickable: true },
@@ -212,12 +210,11 @@ document.querySelector('.portfolio-grid').addEventListener('click', (e) => {
   }
 });
 
-
 //zooming functionality for the html portfolio gallery
 const zoomOverlay = document.querySelector('#zoomOverlay');
 
 let isDragging = false;
-let hasDragged = false; // tracks whether a drag happened, so we don't close on drag-release
+let hasDragged = false; 
 let startX = 0, startY = 0;
 let offsetX = 0, offsetY = 0;
 
@@ -266,8 +263,36 @@ zoomOverlay.addEventListener('click', (e) => {
 });
 
 
-//zoom to top button
-document.querySelector('.ToTopButton').addEventListener('click', () => {
-  window.scrollTo({top: 0, behavior: 'smooth'});
+const toTopBtn = document.querySelector('#toTopBtn');
+
+toTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  activeRole = null;
   ResetRoleColors();
+  RenderWorks(null);
 });
+
+const visibleSections = new Set();
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      visibleSections.add(entry.target);
+    } else {
+      visibleSections.delete(entry.target);
+    }
+  });
+
+  if (visibleSections.size > 0) {
+    toTopBtn.classList.add('hiddenBtn');
+  } else {
+    toTopBtn.classList.remove('hiddenBtn');
+  }
+}, { threshold: 0.2 });
+
+statsObserver.observe(document.querySelector('.hero'));
+statsObserver.observe(document.querySelector('#statsSection'));
+
+//ExperienceCard
+const EXPGrid = document.querySelector('#Work-Grid');
+EXPGrid.innerHTML = EXP.map(exp => CreateEXPCard(exp)).join('');

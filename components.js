@@ -89,3 +89,20 @@ export function CreateWorkModal (work){
   </div>
   `
 }
+
+
+export function CreateEXPCard(exp) {
+  return `
+    <div class="EXPBox" data-id="${exp.ID}">
+      <img class="EXPIMG" src="${exp.picture}" alt="${exp.title}">
+      <div style="display: flex; gap: 1vh; flex-direction: column; justify-content: center;">
+        <h1>${exp.title}</h1>
+        <h2>${exp.address}</h2>
+        <ul style="padding-right:1vw; margin-block-start:0; margin-block-end:0;">
+          ${exp.desc.map(point => `<li>${point}</li>`).join('')}
+        </ul>
+        </div>
+      </div>
+    </div>
+  `;
+}
