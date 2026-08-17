@@ -3,8 +3,12 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="./hero.css">
+        <link rel="stylesheet" href="./mobile.css">
         <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+        
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
         </head>
         <body>
 
@@ -12,7 +16,7 @@
         <!-- hero section frame -->
             <div class="hero">
                 <div style="position: relative; z-index: 3;" class="heroGradient">        
-                    <h1 style="margin-top: clamp(1vh, 17vh, 200px);     animation: float 3s ease-in-out infinite;" >Hello! I am Kevin!</h1>
+                    <h1 style="margin-top: clamp(50px, 5vh, 200px);     animation: float 3s ease-in-out infinite;" >Hello! I am Kevin!</h1>
                     <div class="heroIMGContainer"></div>
                     <div class="herocircle"></div>
                     <div class="heroButtons" style="animation: float 2s ease-in-out infinite;;">
@@ -25,12 +29,10 @@
 
         <!-- About me section frame -->
             <div class="aboutme" id="statsSection">
-                <h1 id="aboutme" style="color:#f4f4f4" >About Me</h1>
-                <div class="stats-grid"></div>
-                <div style="width:100%; text-align: right; position:relative">
-                    <a href="#works">
-                        <button class="SubButtons">View my works >>></button>
-                    </a>
+                <div class="StatsContainer">
+                    <h1 id="aboutme" style="color:#f4f4f4" >About Me</h1>
+                    <div class="stats-grid"></div>
+                    </div>
                 </div>
             </div>
 
@@ -85,9 +87,6 @@
             </div>
         </div>    
 
-        <!-- Zoom overlay for modal gallery (hidden by default) -->
-        <div class="zoomOverlay" id="zoomOverlay"></div>
-
         <!-- To Top Button -->
         <div class="ToTopButton" id="toTopBtn">
             <svg width="clamp(20px, 5vw, 50px)" height="clamp(20px, 5vw, 50px)" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -97,5 +96,6 @@
 
         <script type="module" src="./scripts.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
     </body>
     </html>

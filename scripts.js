@@ -1,6 +1,37 @@
-import { CreateAwardsCard , CreateGallery, CreateImageinGallery, CreateStatCard, CreateWorkCard, CreateWorkModal, CreateEXPCard } from './components.js';
+import { CreateAwardsCard , CreateGallery, CreateStatCard, CreateWorkCard, CreateWorkModal, CreateEXPCard } from './components.js';
 import Data from './data.js';
 const { Roles, works, pictures, Awards, EXP } = Data;
+
+//reload into the top
+if (window.location.hash) {
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+
+const lightbox = GLightbox({
+  touchNavigation: true,
+  loop: true,
+  autoplayVideos: false,
+  slideEffect: 'slide',      // smooth left/right transition between images
+  moreText: 'See more',
+  closeButton: true,
+  zoomable: true,             // pinch/scroll zoom on the enlarged image
+  draggable: true,            // swipe/drag to move between slides
+});
+
+function InitGallerySwiper() {
+  new Swiper('.gallerySwiper', {
+    direction: 'horizontal',
+    loop: true,
+    centeredSlides: true,
+    slidesPerView: 1.25,
+    spaceBetween: 50,
+    pagination: { el: '.gallerySwiper .swiper-pagination', clickable: true },
+    navigation: {
+      nextEl: '.gallerySwiper .swiper-button-next',
+      prevEl: '.gallerySwiper .swiper-button-prev',
+    },
+  });
+}
 
 //role buttons
 let activeRole = null; //null state
@@ -31,7 +62,7 @@ function ResetRoleColors(){
     herocircle.classList.remove('hovered');
     aboutme.classList.remove('hovered');
     h1.style.color = '';
-    RenderRoleStat('Default')
+    RenderRoleStat('Default');
     document.documentElement.style.setProperty('--ThrdColor', "#6C81D1");
     document.documentElement.style.setProperty('--SecColor', "#FFFFFF");
 }
@@ -79,6 +110,7 @@ buttons.forEach(btn => {
       if (activeRole === role) {
         activeRole = null;
         RenderWorks(null);
+        ResetRoleColors();
       }else {
     ApplyRoleColors(role);
         activeRole = role;
@@ -88,40 +120,13 @@ buttons.forEach(btn => {
     })
   })
 
-
-//swiper for html gallery
-let swiperInstance = null;
-
-function InitSwiper() {
-  if (swiperInstance) {
-    swiperInstance.destroy(true, true);  // destroy old instance
-    swiperInstance = null;
-  }
-  
-  swiperInstance = new Swiper('.swiper', {
-    direction: 'horizontal',
-    loop: true,
-    centeredSlides: true,
-    slidesPerView: 1.25,
-    spaceBetween: 50,
-    pagination: { el: '.swiper-pagination', clickable: true },
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
-    },
-    autoplay: {
-      delay: 3000,       
-      disableOnInteraction: false,  
-    },
-  });
-}
-
 function RenderWorks(activerole) {
   const portfolioGrid = document.querySelector('.portfolio-grid');
 
   if (activerole === 'designer') {
     portfolioGrid.innerHTML = CreateGallery(pictures);
-    InitSwiper();
+    InitGallerySwiper();
+    lightbox.reload();
     return;
   }
 
@@ -129,7 +134,8 @@ function RenderWorks(activerole) {
     portfolioGrid.innerHTML = works
       .map(work => CreateWorkCard(work.title, work.picture[0], work.tags.join(', '), work.desc, work.technologies, work.features, work.ID, work.link))
       .join('') + CreateGallery(pictures);
-    InitSwiper();
+    InitGallerySwiper();
+    lightbox.reload();
     return;
   }
 
@@ -163,7 +169,7 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.01 });
 
 //select elements to be animated
-document.querySelectorAll('.awardsBox, .portfolio-grid, .stats-grid, a,  h1, h2, h3, .swiper, .portfolioIMG ').forEach(el => {
+document.querySelectorAll('.awardsBox, .portfolio-grid, .stats-grid, a,  h1, h2, h3, .portfolioIMG ').forEach(el => {
   observer.observe(el);
 });
 
@@ -174,22 +180,19 @@ function OpenWorkModal(work) {
   modalBody.innerHTML = CreateWorkModal(work);
   modal.classList.add('active');
 
-//init swiper after modal renders
   new Swiper('.modalSwiper', {
-    loop: work.picture.length > 3,
-    pagination: { el: '.swiper-pagination', clickable: true },
+    loop: work.picture.length > 1,
+    pagination: { el: '.modalSwiper .swiper-pagination', clickable: true },
     navigation: {
-      nextEl: '',
-      prevEl: '',
+      nextEl: '.modalSwiper .swiper-button-next',
+      prevEl: '.modalSwiper .swiper-button-prev',
     },
     centeredSlides: true,
     slidesPerView: 1.5,
     spaceBetween: 25,
-    autoplay: {
-      delay: 3000,       
-      disableOnInteraction: false,  
-      },
   });
+
+  lightbox.reload();
 }
 
 document.querySelector('#closeModal').addEventListener('click', () => {
@@ -209,59 +212,6 @@ document.querySelector('.portfolio-grid').addEventListener('click', (e) => {
     if (work) OpenWorkModal(work);
   }
 });
-
-//zooming functionality for the html portfolio gallery
-const zoomOverlay = document.querySelector('#zoomOverlay');
-
-let isDragging = false;
-let hasDragged = false; 
-let startX = 0, startY = 0;
-let offsetX = 0, offsetY = 0;
-
-modalBody.addEventListener('click', (e) => {
-  const img = e.target.closest('.modalSwiper img');
-  if (!img) return;
-
-  offsetX = 0;
-  offsetY = 0;
-  zoomOverlay.innerHTML = `<img src="${img.src}" class="zoomedImg">`;
-  zoomOverlay.classList.add('active');
-
-  const zoomedImg = zoomOverlay.querySelector('.zoomedImg');
-
-  zoomedImg.addEventListener('pointerdown', (e) => {
-    isDragging = true;
-    hasDragged = false;
-    startX = e.clientX - offsetX;
-    startY = e.clientY - offsetY;
-    zoomedImg.setPointerCapture(e.pointerId);
-    zoomedImg.classList.add('dragging');
-  });
-
-  zoomedImg.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    hasDragged = true;
-    offsetX = e.clientX - startX;
-    offsetY = e.clientY - startY;
-    zoomedImg.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
-  });
-
-  zoomedImg.addEventListener('pointerup', () => {
-    isDragging = false;
-    zoomedImg.classList.remove('dragging');
-  });
-});
-
-zoomOverlay.addEventListener('click', (e) => {
-  // don't close if the user just finished dragging the image
-  if (hasDragged) {
-    hasDragged = false;
-    return;
-  }
-  zoomOverlay.classList.remove('active');
-  zoomOverlay.innerHTML = '';
-});
-
 
 const toTopBtn = document.querySelector('#toTopBtn');
 

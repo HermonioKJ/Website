@@ -1,0 +1,123 @@
+  /* for iphone SE */
+
+  @media (max-width: 450px){
+    h1{
+      font-size: 72px;
+    }
+  .heroButtons {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .heroButtons button {
+    width: clamp(160px, 28vw, 300px);
+    font-size: clamp(20px, 4vw, 42px);
+  }
+  }
+
+@media (max-width: 800px){
+    .StatsContainer{
+        margin-top: 0vh;
+    }
+    .stats-grid{
+      display: grid;
+      width: 100%;
+      max-width: 1200px;
+      box-sizing: border-box;
+      grid-template-columns: 1fr; 
+      justify-content: center;
+      justify-items: center;
+      padding-left: 5%;
+      padding-right: 5%;
+      gap: 3vh;
+        margin-bottom: 10vh;
+    }
+    .Stat {
+      padding-left: 2.5%;
+      padding-right: 2.5%;
+      padding-top: 2.5%;
+      padding-bottom: 2.5%;
+      width: 75%;
+    }
+    .aboutme h1{
+        margin-block-start: 0.67em;
+        margin-block-end: 0em;
+    }
+    .Stat h1{
+        font-size: clamp(32px, 10vw, 64px);
+        margin-block-start: 0px;
+    }
+    .Stat h2{
+        font-size: clamp(24px, 5vw, 64px);
+    }
+    .awards-grid {
+      display: grid;
+      width: 100%;
+      max-width: 1200px;
+      box-sizing: border-box;
+      grid-template-columns: 1fr; 
+      justify-content: center;
+      justify-items: center;
+      padding-left: 5%;
+      padding-right: 5%;
+      gap: 10vh
+  }
+  .awardsBox {
+      padding-left: 2.5%;
+      padding-right: 2.5%;
+      padding-top: 2.5%;
+      padding-bottom: 2.5%;
+  }
+    .portfolioBox {
+    grid-template-columns: 1fr; 
+    justify-content: center;
+    justify-items: center;
+    max-width: 90%;
+  }
+  .portfolioBox > div {
+    width: 100%;
+    box-sizing: border-box;
+    }
+
+  .portfolioIMG {
+    width: 50vw;
+    aspect-ratio: 16 / 16;
+  }
+
+  .swiper-slide image {
+    width: 50vw;
+    aspect-ratio: 16 / 16;
+  }
+    .EXPBox {
+    grid-template-columns: 1fr; 
+    justify-content: center;
+    justify-items: center;
+    max-width: 100%;
+  }
+
+  .EXPIMG {
+    width: 40vw;
+    aspect-ratio: 16 / 16;
+  }
+  .swiper {
+    width: 100%;
+    max-width: 100%;
+    height: clamp(300px, 80vw, 500px);
+  }
+  .ToTopButton {
+  transition: opacity 0.1s ease, visibility 0.1s ease;
+  opacity: 1;
+  visibility: visible;
+  position: fixed; 
+  bottom: 3vh; 
+  right: 3vw; 
+  cursor: pointer; 
+  background: #0369A1; 
+  border-radius:50px; 
+  padding:clamp(1px, 5vw, 10px);
+}
+.ToTopButton svg{
+    width: clamp(20px, 15vw, 30px);
+    height: clamp(20px, 15vw, 30px);
+}
+}
