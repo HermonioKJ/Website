@@ -63,7 +63,7 @@ const works =[
 },
   {
   tags: ["developer", "data-analyst"],
-  title:"Automatic Question Generator Web App",
+  title:"Test Paper Checking & Automated Question Generation App",
   desc:"Automated test making based on prescribed or user-defined templates and checking test papers using a camera phone for teachers using Python, KivyMD, OCR, and a custom CNN model completed in under 3 months.",
   features:["Automated question generation", "Test Paper Checking using Phone Camera", "Test"],
   picture: [
