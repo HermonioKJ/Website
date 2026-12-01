@@ -63,7 +63,7 @@ const works =[
 },
   {
   tags: ["developer", "data-analyst"],
-  title:"Test Paper Checking & Automated Question Generation App",
+  title:"Test Paper Checking Mobile App",
   desc:"Automated test making based on prescribed or user-defined templates and checking test papers using a camera phone for teachers using Python, KivyMD, OCR, and a custom CNN model completed in under 3 months.",
   features:["Automated question generation", "Test Paper Checking using Phone Camera", "Test"],
   picture: [
@@ -90,6 +90,19 @@ const works =[
   },
   {  
   tags: ["data-analyst", "developer"],
+  title:"Online Employment E-Payslip",
+  desc:"    Designed and deployed a self-service payslip dashboard for 200+ employees, replacing manual payslip distribution with real-time, on-demand access. Implemented a dual-factor lookup (Employee ID + Birthdate) as a lightweight authentication layer, safeguarding sensitive salary data without requiring a full login system.",
+  features:["Automated question generation"],
+  picture: [
+    "assets/DAR.png", 
+    "assets/payslip-1.png", 
+    "assets/payslip-2.png"
+  ],
+  technologies: ["Office", "Power Apps", "Office List"],
+  link:""
+},
+  {  
+  tags: ["data-analyst", "developer"],
   title:"Automatic Question Generator Web App",
   desc:"Generated multiple-choice and true/false questions automatically from text and image inputs using pre-trained NLP model weights",
   features:["Automated question generation", "Customized question dataset", "OCR Image Scanning", "Context Reading"],
@@ -113,19 +126,6 @@ const works =[
   ],
   technologies: ["Python", "Flask", "HTML", "TensorFlow", "Javascript"],
   link:"https://github.com/HermonioKJ/Web-App-Soursop-Fruit-Disease-and-Pest-Detector"
-},
-  {  
-  tags: ["data-analyst", "developer"],
-  title:"Online Employment E-Payslip",
-  desc:"    Designed and deployed a self-service payslip dashboard for 200+ employees, replacing manual payslip distribution with real-time, on-demand access. Implemented a dual-factor lookup (Employee ID + Birthdate) as a lightweight authentication layer, safeguarding sensitive salary data without requiring a full login system.",
-  features:["Automated question generation"],
-  picture: [
-    "assets/DAR.png", 
-    "assets/payslip-1.png", 
-    "assets/payslip-2.png"
-  ],
-  technologies: ["Office", "Power Apps", "Office List"],
-  link:""
 }
   ]
 
