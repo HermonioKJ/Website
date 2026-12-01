@@ -67,11 +67,11 @@ export function CreateAwardsCard (logo, url, title, image, desc, body){
             <div class="awardsHeader">
                     <img class="awardsLOGO" src=${logo}>
                 <div style="display: flex; flex-direction: column; justify-items: center;">
-                    <h1 style="font-weight: 700; font-size: 1.5em; margin-top: 0vh">${title}</h2> 
+                    <h1 style="font-weight: 700; font-size: 1.5em; margin-top: 0vh">${title}</h1> 
                     <h3 style="font-size: 0.75em">${desc}</h3>
                 </div>
             </div>
-            <h2 style="font-weight: 400; font-size: 1em">${body}</h4>
+            <h2 style="font-weight: 400; font-size: 1em">${body}</h2>
                 <img class="awardsIMG" src=${image}>
         </div>
     </a>
@@ -119,7 +119,6 @@ export function CreateEXPCard(exp) {
         <ul style="padding-right:1vw; margin-block-start:0; margin-block-end:0;">
           ${exp.desc.map(point => `<li>${point}</li>`).join('')}
         </ul>
-        </div>
       </div>
     </div>
   `;

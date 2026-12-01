@@ -19,7 +19,7 @@
     .white h1{
       margin-top: 0vh;
     }
-    .workSection > h1{
+    .WorkSection > h1{
       font-size: 48px;
       text-align: center;
     }
@@ -92,10 +92,7 @@
     aspect-ratio: 16 / 16;
   }
 
-  .swiper-slide image {
-    width: 50vw;
-    aspect-ratio: 16 / 16;
-  }
+
     .EXPBox {
     grid-template-columns: 1fr; 
     justify-content: center;
@@ -110,7 +107,7 @@
   .swiper {
     width: 100%;
     max-width: 100%;
-    height: clamp(300px, 80vw, 500px);
+    aspect-ratio: 4 / 3;
   }
   .ToTopButton {
   transition: opacity 0.1s ease, visibility 0.1s ease;
@@ -128,7 +125,7 @@
     width: clamp(20px, 15vw, 30px);
     height: clamp(20px, 15vw, 30px);
 }
-.modalInfo h1, p, ul{
+.modalInfo h1, .modalInfo p, .modalInfo ul{
     padding-right: 5vw;
     padding-left: 5vw;
 }
@@ -154,6 +151,32 @@
 .ContactSection{
   grid-template-columns: 1fr;
 }
+.ContactList h1{
+  font-size: clamp(24px, 7vw, 40px);
+}
+.aboutme, .WorkSection{
+  padding-bottom: 8vh;
+}
+}
+
+/* tablets / small laptops */
+@media (min-width: 801px) and (max-width: 1100px){
+  .awards-grid{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3vh;
+  }
+  .awards-grid > a:last-child:nth-child(odd){
+    grid-column: 1 / -1;
+    max-width: 50%;
+    justify-self: center;
+    width: 100%;
+  }
+  .portfolio-grid h2, .EXP-grid li{
+    font-size: 15px;
+  }
+  .EXP-grid h2{
+    font-size: 13px;
+  }
 }
 
 /* for phone longer than 800px */
