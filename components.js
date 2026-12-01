@@ -67,7 +67,7 @@ export function CreateAwardsCard (logo, url, title, image, desc, body){
             <div class="awardsHeader">
                     <img class="awardsLOGO" src=${logo}>
                 <div style="display: flex; flex-direction: column; justify-items: center;">
-                    <h1 style="font-weight: 700; font-size: 1.5em">${title}</h2> 
+                    <h1 style="font-weight: 700; font-size: 1.5em; margin-top: 2vh">${title}</h2> 
                     <h3 style="font-size: 0.75em">${desc}</h3>
                 </div>
             </div>
